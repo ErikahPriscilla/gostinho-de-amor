@@ -1,0 +1,63 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* cards da mesma lista com a mesma altura */
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+a.card:hover {
+  color: var(--texto);
+  border-color: var(--rosa);
+}
+
+.foto {
+  width: 100%;
+  object-fit: cover; /* a foto preenche sem distorcer */
+  object-position: center;
+}
+
+.ilustracao {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bege);
+  color: var(--marrom);
+}
+
+.corpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 12px;
+}
+
+.titulo {
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.descricao {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--texto-secundario);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rodape {
+  margin-top: auto; /* empurra preço/botão para o fim do card */
+  padding-top: 8px;
+}

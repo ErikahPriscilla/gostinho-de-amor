@@ -1,0 +1,32 @@
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.botao {
+  width: var(--toque);
+  height: var(--toque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--borda-campo);
+  background: var(--branco);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.valor {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+}

@@ -1,69 +1,90 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
+// Página TEMPORÁRIA: vitrine dos componentes base para conferir o visual.
+// No passo 4 ela vira a tela "Início".
+// "use client" porque os chips e o contador mudam com o toque (useState).
+
+import { useState } from "react";
+import Botao from "@/components/Botao/Botao";
+import Card from "@/components/Card/Card";
+import Chip from "@/components/Chip/Chip";
+import Campo from "@/components/Campo/Campo";
+import Contador from "@/components/Contador/Contador";
+import Cabecalho from "@/components/Cabecalho/Cabecalho";
+import Rodape from "@/components/Rodape/Rodape";
+import styles from "./vitrine.module.css";
+
+const massas = ["Baunilha", "Chocolate"];
+
+export default function Vitrine() {
+  const [massa, setMassa] = useState("Chocolate");
+  const [quantidade, setQuantidade] = useState(1);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <div className={styles.pagina}>
+      <Cabecalho itensNoPedido={quantidade} />
+
+      <main className={styles.conteudo}>
+        <h1 className={`script ${styles.slogan}`}>Adoçando momentos, criando memórias</h1>
+        <p className="muted">Confeitaria artesanal</p>
+
+        <section className={styles.bloco}>
+          <h2 className={`script ${styles.titulo}`}>Botões</h2>
+          <Botao href="/" bloco grande>
+            Ver cardápio e fazer pedido
+          </Botao>
+          <Botao variante="secundario" bloco>
+            Copiar mensagem
+          </Botao>
+          <Botao variante="link">+ Adicionar mais itens</Botao>
+        </section>
+
+        <section className={styles.bloco}>
+          <h2 className={`script ${styles.titulo}`}>Chips</h2>
+          <div className={styles.chips}>
+            {massas.map((nome) => (
+              <Chip key={nome} ativo={massa === nome} onClick={() => setMassa(nome)}>
+                {nome}
+              </Chip>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.bloco}>
+          <h2 className={`script ${styles.titulo}`}>Cards</h2>
+          <div className={styles.grade}>
+            <Card
+              titulo="Bolo de casamento com nome bem comprido para testar"
+              descricao="Orçamento sob consulta, combinado pelo WhatsApp com a Elane"
+              rodape={<span className="preco">Sob consulta</span>}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <Card titulo="Sobremesas" descricao="Novidades em breve" />
+          </div>
+        </section>
+
+        <section className={styles.bloco}>
+          <h2 className={`script ${styles.titulo}`}>Campos</h2>
+          <Campo id="nome" rotulo="Nome" placeholder="Seu nome" autoComplete="name" />
+          <Campo id="data" rotulo="Data de retirada" type="date" dica="A partir de amanhã, em horário comercial." />
+          <Campo id="obs" rotulo="Observações" multilinha placeholder="Ex.: tema, cores, nome no topper" />
+        </section>
+
+        <section className={styles.bloco}>
+          <h2 className={`script ${styles.titulo}`}>Contador</h2>
+          <div className={styles.linha}>
+            <Contador
+              nome="Bolo personalizado"
+              valor={quantidade}
+              podeDiminuir={quantidade > 0}
+              aoDiminuir={() => setQuantidade(quantidade - 1)}
+              aoAumentar={() => setQuantidade(quantidade + 1)}
+            />
+            <span className="preco">R$ {(quantidade * 113.5).toFixed(2).replace(".", ",")}</span>
+          </div>
+        </section>
       </main>
+
+      <Rodape />
     </div>
   );
 }

@@ -1,0 +1,8 @@
+.rodape {
+  margin-top: auto;
+  padding: 14px 16px;
+  background: var(--marrom);
+  color: var(--creme);
+  text-align: center;
+  font-size: 13px;
+}

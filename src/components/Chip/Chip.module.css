@@ -1,0 +1,20 @@
+.chip {
+  flex: none;
+  min-height: var(--toque);
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--borda-campo);
+  background: var(--branco);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* O estilo de "selecionado" vem do próprio atributo de acessibilidade */
+.chip[aria-pressed="true"] {
+  background: var(--rosa);
+  border-color: var(--rosa);
+}

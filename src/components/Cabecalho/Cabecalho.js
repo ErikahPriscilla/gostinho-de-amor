@@ -22,8 +22,8 @@ export default function Cabecalho({ titulo, voltarPara = "/", itensNoPedido = 0 
       ) : (
         <>
           <Link href="/" className={styles.marca}>
-            {/* TODO: trocar pelo logo quando ele estiver em public/logo.png */}
-            <span className={styles.logo} aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- logo pequeno e fixo */}
+            <img src="/logo.png" alt="" width={42} height={42} className={styles.logo} />
             <span className={`script ${styles.nome}`}>Gostinho de Amor</span>
           </Link>
           <Link

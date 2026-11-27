@@ -5,7 +5,8 @@ import styles from "./Card.module.css";
 /**
  * Card de produto ou categoria.
  * - foto: caminho da imagem (aparece inteira, sem cortes); sem foto, mostra a ilustração no bege
- * - proporcao: proporção da foto, ex. "1 / 1" ou "4 / 3"
+ * - proporcao: proporção da moldura. Padrão "4 / 5" (em pé), porque
+ *   quase todas as fotos da Elane são em pé: assim sobra pouco fundo.
  * - titulo e descricao: no máximo 2 linhas (line-clamp)
  * - rodape: espaço livre para preço, botão etc.
  */
@@ -13,7 +14,7 @@ export default function Card({
   href,
   foto,
   alt = "",
-  proporcao = "1 / 1",
+  proporcao = "4 / 5",
   titulo,
   descricao,
   rodape,

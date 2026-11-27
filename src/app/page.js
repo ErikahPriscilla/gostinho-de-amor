@@ -16,6 +16,17 @@ import styles from "./vitrine.module.css";
 
 const massas = ["Baunilha", "Chocolate"];
 
+// "a partir de" fica numa linha pequena e o preço embaixo,
+// para o preço caber inteiro mesmo em telas de 360 px.
+function APartirDe({ valor }) {
+  return (
+    <span className={styles.aPartir}>
+      <span className="muted">a partir de</span>
+      <span className="preco">{valor}</span>
+    </span>
+  );
+}
+
 export default function Vitrine() {
   const [massa, setMassa] = useState("Chocolate");
   const [quantidade, setQuantidade] = useState(1);
@@ -54,6 +65,22 @@ export default function Vitrine() {
           <h2 className={`script ${styles.titulo}`}>Cards</h2>
           <div className={styles.grade}>
             <Card
+              foto="/fotos/bolo-borboletas.jpg"
+              alt="Bolo branco com borboletas lilás"
+              titulo="Bolo personalizado"
+              descricao="Do seu tema e do seu jeito"
+              rodape={<APartirDe valor="R$ 60,00" />}
+            />
+            <Card
+              foto="/fotos/naked-morango.jpg"
+              alt="Naked cake com morangos"
+              titulo="Naked cake"
+              descricao="Camadas e frutas frescas"
+              rodape={<APartirDe valor="R$ 85,00" />}
+            />
+            <Card
+              foto="/fotos/bolo-lacos-velas.jpg"
+              alt="Bolo com laços e velas acesas"
               titulo="Bolo de casamento com nome bem comprido para testar"
               descricao="Orçamento sob consulta, combinado pelo WhatsApp com a Elane"
               rodape={<span className="preco">Sob consulta</span>}

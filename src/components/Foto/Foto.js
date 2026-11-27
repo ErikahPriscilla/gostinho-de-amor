@@ -6,7 +6,7 @@ import styles from "./Foto.module.css";
  * - A foto aparece inteira dentro dela (object-fit: contain).
  * - O espaço que sobrar fica com fundo liso, no creme do site.
  */
-export default function Foto({ src, alt = "", proporcao = "1 / 1", className = "" }) {
+export default function Foto({ src, alt = "", proporcao = "4 / 5", className = "" }) {
   return (
     <div className={`${styles.moldura} ${className}`} style={{ aspectRatio: proporcao }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- next/image entra quando as fotos vierem do Vercel Blob */}

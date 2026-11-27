@@ -24,8 +24,8 @@
   width: 42px;
   height: 42px;
   flex: none;
-  border-radius: 50%;
-  background: var(--rosa-claro);
+  border-radius: 50%; /* o logo já é redondo */
+  object-fit: cover;
 }
 
 .nome {

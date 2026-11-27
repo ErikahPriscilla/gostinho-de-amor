@@ -1,0 +1,97 @@
+{
+  "_fonte": "Cardápios da Gostinho de Amor (março/2026). Preços apenas como referência: a Elane vai refazer a precificação.",
+  "marca": {
+    "nome": "Gostinho de Amor",
+    "instagram": "@gostinho_de.amor_sad",
+    "whatsapp": "(61) 99198-9431",
+    "cidade": "Santo Antônio do Descoberto - GO",
+    "pagamentos": ["pix", "dinheiro", "ticket", "cartão de débito", "cartão de crédito"],
+    "regras_encomenda": {
+      "entrada_percentual": 50,
+      "antecedencia_minima_dias": 1,
+      "retirada": "no local"
+    },
+    "cores": {
+      "rosa_principal": "#C86078",
+      "rosa_claro": "#FEE3D9",
+      "rosa_logo": "#E2BDB6",
+      "marrom_texto": "#703028",
+      "creme_fundo": "#EDE4D5"
+    }
+  },
+  "categorias": [
+    {
+      "slug": "bolos-de-festa",
+      "nome": "Bolos de festa",
+      "tipo_preco": "por_peso",
+      "massas": ["Baunilha", "Chocolate"],
+      "recheios": ["Ninho", "Coco cremoso", "Brigadeiro", "Doce de leite"],
+      "recheios_especiais": [
+        { "nome": "Ninho com paçoca", "adicional_por_kg": 8.0 },
+        { "nome": "Ninho com morango", "adicional_por_kg": 9.0 },
+        { "nome": "Ninho com Nutella", "adicional_por_kg": 14.0 },
+        { "nome": "Ninho com abacaxi", "adicional_por_kg": 8.0 },
+        { "nome": "Nozes com baba de moça", "adicional_por_kg": 14.0 },
+        { "nome": "Nozes com doce de leite", "adicional_por_kg": 13.0 },
+        { "nome": "Doce de leite com ameixa", "adicional_por_kg": 9.0 }
+      ],
+      "opcoes_peso": [
+        { "peso_kg": 1, "preco": 60.0 },
+        { "peso_kg": 1.5, "preco": 85.0 },
+        { "peso_kg": 2, "preco": 120.0 }
+      ],
+      "observacoes": [
+        "Acima de 3 kg: consultar valor",
+        "Topper e decoração a partir de R$ 15,00, conforme o modelo",
+        "Excesso de glitter tem acréscimo"
+      ]
+    },
+    {
+      "slug": "naked-cake",
+      "nome": "Naked cake",
+      "tipo_preco": "por_tamanho",
+      "opcoes_tamanho": [
+        { "diametro_cm": 15, "preco": 85.0 },
+        { "diametro_cm": 20, "preco": 135.0 },
+        { "diametro_cm": 25, "preco": 190.0 }
+      ]
+    },
+    {
+      "slug": "bolos-caseiros",
+      "nome": "Bolos caseiros",
+      "tipo_preco": "unitario",
+      "produtos": [
+        { "nome": "Coco", "preco": 20.0 },
+        { "nome": "Laranja", "preco": 20.0 },
+        { "nome": "Cenoura", "preco": 20.0 },
+        { "nome": "Fubá cremoso", "preco": 20.0 },
+        { "nome": "Chocolatudo", "preco": 35.0 },
+        { "nome": "Bolo da moça", "preco": 35.0 },
+        { "nome": "Cenoura com cobertura de chocolate", "preco": 30.0 },
+        { "nome": "Chocolate com cobertura de Ninho", "preco": 30.0 }
+      ]
+    },
+    {
+      "slug": "doces-tradicionais",
+      "nome": "Doces tradicionais",
+      "tipo_preco": "por_quantidade",
+      "sabores": ["Ninho", "Beijinho", "Chocolate 50%", "Dois amores"],
+      "opcoes_quantidade": [
+        { "unidades": 25, "preco": 30.0 },
+        { "unidades": 50, "preco": 55.0 },
+        { "unidades": 100, "preco": 100.0 }
+      ]
+    },
+    {
+      "slug": "doces-gourmet",
+      "nome": "Doces gourmet",
+      "tipo_preco": "por_quantidade",
+      "sabores": ["Cajuzinho", "Maracujá", "Olho da Suse", "Ninho com Nutella", "Brigadeiro 70% cacau", "Doce de leite com nozes"],
+      "opcoes_quantidade": [
+        { "unidades": 25, "preco": 40.0 },
+        { "unidades": 50, "preco": 75.0 },
+        { "unidades": 100, "preco": 145.0 }
+      ]
+    }
+  ]
+}

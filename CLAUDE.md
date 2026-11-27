@@ -38,7 +38,7 @@ A maioria das clientes vai usar o celular.
 - **Nada quebrado:**
   - nomes de produto com no máximo 2 linhas (line-clamp);
   - preços e valores com `white-space: nowrap`;
-  - fotos com proporção fixa (`aspect-ratio`), **sem cortar a foto**: ela aparece inteira (`object-fit: contain`) e o espaço que sobra é preenchido com a mesma foto desfocada (componente `Foto`);
+  - fotos com proporção fixa (`aspect-ratio`), **sem cortar a foto**: ela aparece inteira (`object-fit: contain`) e o espaço que sobra fica com fundo liso creme (componente `Foto`);
   - cards da mesma lista com a mesma altura;
   - o nome "Gostinho de Amor" sempre em uma linha.
 - Testar em 360 px, 390 px, 768 px e 1280 px.
@@ -174,7 +174,8 @@ Testar:
 ## Fotos
 
 Usar só as fotos autorizadas pela Elane, que estão em `public/fotos/`.
-Não usar fotos com nome de criança ou com personagens e marcas de terceiros.
+Nomes escritos nas fotos (ex.: no topper) podem aparecer.
+Não usar fotos com personagens e marcas de terceiros.
 Categoria sem foto usa uma ilustração simples no bege `#EDE4D5`.
 
 ## Ordem de trabalho sugerida

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import Foto from "@/components/Foto/Foto";
 import styles from "./Card.module.css";
 
 /**
  * Card de produto ou categoria.
- * - foto: caminho da imagem; sem foto, mostra a ilustração no bege
+ * - foto: caminho da imagem (aparece inteira, sem cortes); sem foto, mostra a ilustração no bege
  * - proporcao: proporção da foto, ex. "1 / 1" ou "4 / 3"
  * - titulo e descricao: no máximo 2 linhas (line-clamp)
  * - rodape: espaço livre para preço, botão etc.
@@ -21,8 +22,7 @@ export default function Card({
   const conteudo = (
     <>
       {foto ? (
-        // eslint-disable-next-line @next/next/no-img-element -- next/image entra quando as fotos vierem do Vercel Blob
-        <img src={foto} alt={alt} className={styles.foto} style={{ aspectRatio: proporcao }} />
+        <Foto src={foto} alt={alt} proporcao={proporcao} />
       ) : (
         <div className={styles.ilustracao} style={{ aspectRatio: proporcao }} role="img" aria-label="Ilustração de bolo">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

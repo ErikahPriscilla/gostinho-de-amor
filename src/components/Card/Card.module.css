@@ -15,12 +15,6 @@ a.card:hover {
   border-color: var(--rosa);
 }
 
-.foto {
-  width: 100%;
-  object-fit: cover; /* a foto preenche sem distorcer */
-  object-position: center;
-}
-
 .ilustracao {
   width: 100%;
   display: flex;

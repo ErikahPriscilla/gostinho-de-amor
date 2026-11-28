@@ -121,7 +121,9 @@ Bolo personalizado · Naked cake · Bolo de casamento (sob consulta) · Bolos ca
 ## Regras de negócio
 
 - Entrada de 50% para confirmar a encomenda, combinada pelo WhatsApp. Não há pagamento no site.
-- Retirada no local, dentro do horário de funcionamento. Prazo mínimo de antecedência: **a definir com a Erika** (não mostrar "1 dia de antecedência").
+- Retirada no local, dentro do horário de funcionamento. **Pode ser no mesmo dia**, com algumas horas de antecedência; o horário exato é **combinado pelo WhatsApp**.
+  - Na tela Meu pedido, a data de retirada aceita a partir de hoje, com o aviso: "Retirada no mesmo dia com algumas horas de antecedência. O horário é combinado pelo WhatsApp."
+  - Não mostrar "1 dia de antecedência".
 - Não há entrega própria. A entrega será só pelo iFood, quando a loja estiver lá (link externo).
 - Bolos: preço por peso (1 kg, 1,5 kg, 2 kg...) ou por diâmetro (naked: 15, 20, 25 cm). Acima de 3 kg, sob consulta.
 - Recheio especial soma um valor por kg.

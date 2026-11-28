@@ -143,11 +143,25 @@ export default function Inicio() {
                 );
               })}
             </div>
-            <a href={contato.linkMaps} target="_blank" rel="noopener noreferrer" className={styles.mapa}>
-              <Icone nome="local" tamanho={22} />
-              <span>{contato.cidade}</span>
-              <span className={styles.abrirMapa}>Abrir no Google Maps</span>
-            </a>
+            <div className={styles.mapa}>
+              {/* Mapa embutido: busca pelo endereço em texto (não precisa de chave de API).
+                  loading="lazy" só carrega o mapa quando a cliente rola até ele. */}
+              <iframe
+                title="Mapa com a localização da Confeitaria Gostinho de Amor"
+                src={`https://www.google.com/maps?q=${encodeURIComponent(contato.endereco)}&output=embed`}
+                className={styles.mapaIframe}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <p className={styles.endereco}>
+                <Icone nome="local" tamanho={20} />
+                <span>{contato.endereco}</span>
+              </p>
+              <Botao href={contato.linkMaps} variante="secundario" target="_blank" rel="noopener noreferrer">
+                Abrir no Google Maps
+              </Botao>
+            </div>
           </div>
         </section>
       </main>

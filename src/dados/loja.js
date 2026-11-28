@@ -14,9 +14,9 @@ export const contato = {
   linkWhatsapp: "https://wa.me/5561991989431",
   instagram: "@gostinhodeamor.confeitaria",
   linkInstagram: "https://www.instagram.com/gostinhodeamor.confeitaria/",
-  cidade: "Santo Antônio do Descoberto · GO",
-  // TODO: trocar pelo link exato quando a Erika passar o endereço
-  linkMaps: "https://www.google.com/maps/search/?api=1&query=Santo+Ant%C3%B4nio+do+Descoberto+GO",
+  endereco: "Quadra 02 lote 10a, Mansões Bittencourt, Santo Antônio do Descoberto - GO, 72904-270",
+  // Link do botão "Abrir no Google Maps"
+  linkMaps: "https://maps.app.goo.gl/UaQWs7k57Fhj8ZVt5",
   horario: "Horário comercial · retirada no local",
   // TODO: e-mail da Elane (a Erika vai informar)
 };

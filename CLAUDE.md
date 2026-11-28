@@ -169,7 +169,8 @@ Testar:
 - WhatsApp: (61) 99198-9431
 - Instagram: @gostinhodeamor.confeitaria · https://www.instagram.com/gostinhodeamor.confeitaria/
 - E-mail: usar o e-mail atual da Elane por enquanto (a Erika vai informar)
-- Endereço e link do Google Maps: a Erika vai informar
+- Endereço: Quadra 02 lote 10a, Mansões Bittencourt, Santo Antônio do Descoberto - GO, 72904-270
+- Google Maps: https://maps.app.goo.gl/UaQWs7k57Fhj8ZVt5 (o mapa embutido busca pelo endereço em texto, porque link curto não funciona em `<iframe>`)
 - Horário: comercial
 
 ## Fotos

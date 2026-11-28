@@ -7,7 +7,7 @@
 }
 
 .conteudo {
-  max-width: 1120px;
+  max-width: 1200px; /* alinhado com as seções de cima da Início */
   height: 62px;
   margin: 0 auto;
   padding: 0 12px 0 14px;

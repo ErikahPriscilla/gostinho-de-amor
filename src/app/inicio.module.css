@@ -31,6 +31,11 @@
   padding: 0 16px;
 }
 
+/* Seções de cima (destaque e Nossos produtos): um pouco mais largas no computador */
+.largo {
+  max-width: 1200px;
+}
+
 .titulo {
   font-size: 28px;
 }
@@ -357,7 +362,7 @@ a.itemContato:hover {
 
   /* Categorias: deixam de ser carrossel e viram grade */
   .categorias {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 24px;
     display: grid;

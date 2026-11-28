@@ -32,7 +32,7 @@ export default function Inicio() {
       <main>
         {/* 1. Destaque: fotos, slogan e botão principal */}
         <section className={styles.secao}>
-          <div className={`${styles.conteudo} ${styles.destaque}`}>
+          <div className={`${styles.conteudo} ${styles.largo} ${styles.destaque}`}>
             <div className={styles.fotosDestaque}>
               <Foto src="/fotos/bolo-borboletas.jpg" alt="Bolo branco com borboletas lilás" className={styles.fotoArredondada} />
               <Foto src="/fotos/naked-morango.jpg" alt="Naked cake com morangos e laço vermelho" className={`${styles.fotoArredondada} ${styles.fotoDescida}`} />
@@ -50,7 +50,7 @@ export default function Inicio() {
 
         {/* 2. Categorias: carrossel no celular, grade no computador */}
         <section className={`${styles.secao} ${styles.bege}`} aria-labelledby="produtos">
-          <div className={styles.conteudo}>
+          <div className={`${styles.conteudo} ${styles.largo}`}>
             <div className={styles.tituloComLink}>
               <h2 id="produtos" className={`script ${styles.titulo}`}>
                 Nossos produtos

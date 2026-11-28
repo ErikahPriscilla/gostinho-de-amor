@@ -178,6 +178,13 @@ Testar:
   - Dom · 8h às 12h30
   - Seg · fechado
 
+## Deploy
+
+- Banco: Neon, região São Paulo (`sa-east-1`).
+- Vercel: configurar as funções na região **São Paulo (`gru1`)**, perto do banco.
+- Variáveis de ambiente (`DATABASE_URL`, `DIRECT_URL` e as próximas) só no `.env` e nas configurações do Vercel, **nunca no GitHub**.
+- **Antes de publicar, trocar a senha do banco no Neon (Reset password) e atualizar no .env e no Vercel.**
+
 ## Fotos
 
 Usar só as fotos autorizadas pela Elane, que estão em `public/fotos/`.

@@ -28,7 +28,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR" className={`${inter.variable} ${dancingScript.variable}`}>
-      <body>{children}</body>
+      {/* suppressHydrationWarning: extensões do navegador às vezes colocam
+          atributos no <body> antes do React carregar (ex.: inmaintabuse="1").
+          Isso ignora só a diferença de atributos desta tag, não do site todo. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

@@ -16,7 +16,7 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata = {
-  title: "Gostinho de Amor · Confeitaria artesanal",
+  title: "Confeitaria Gostinho de Amor",
   description:
     "Bolos, docinhos e sobremesas feitos à mão, por encomenda, em Santo Antônio do Descoberto · GO.",
 };

@@ -2,12 +2,18 @@
 // No passo 3 eles vão para o banco de dados (tabelas Categoria e Configuracao),
 // e a Elane poderá editar tudo pelo painel. Até lá, ficam aqui num lugar só.
 
+export const marca = {
+  nome: "Confeitaria Gostinho de Amor", // nome completo (título da aba, rodapé)
+  nomeCurto: "Gostinho de Amor", // aparece no cabeçalho
+  subtitulo: "Confeitaria artesanal",
+};
+
 export const contato = {
   whatsapp: "(61) 99198-9431",
   // Link do WhatsApp: 55 (Brasil) + DDD + número, só dígitos
   linkWhatsapp: "https://wa.me/5561991989431",
-  instagram: "@gostinho_de.amor_sad",
-  linkInstagram: "https://www.instagram.com/gostinho_de.amor_sad/",
+  instagram: "@gostinhodeamor.confeitaria",
+  linkInstagram: "https://www.instagram.com/gostinhodeamor.confeitaria/",
   cidade: "Santo Antônio do Descoberto · GO",
   // TODO: trocar pelo link exato quando a Erika passar o endereço
   linkMaps: "https://www.google.com/maps/search/?api=1&query=Santo+Ant%C3%B4nio+do+Descoberto+GO",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icone from "@/components/Icone/Icone";
+import { marca } from "@/dados/loja";
 import styles from "./Cabecalho.module.css";
 
 /**
@@ -30,7 +31,10 @@ export default function Cabecalho({ titulo, voltarPara = "/", itensNoPedido = 0 
         <Link href="/" className={styles.marca}>
           {/* eslint-disable-next-line @next/next/no-img-element -- logo pequeno e fixo */}
           <img src="/logo.png" alt="" width={42} height={42} className={styles.logo} />
-          <span className={`script ${styles.nome}`}>Gostinho de Amor</span>
+          <span className={styles.textoMarca}>
+            <span className={`script ${styles.nome}`}>{marca.nomeCurto}</span>
+            <span className={styles.subtitulo}>{marca.subtitulo}</span>
+          </span>
         </Link>
 
         {/* Menu: escondido no celular pelo CSS, aparece no computador */}

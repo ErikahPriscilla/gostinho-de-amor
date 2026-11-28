@@ -1,6 +1,6 @@
 # Gostinho de Amor · Instruções do projeto
 
-Site full stack da confeitaria artesanal **Gostinho de Amor** (Elane, Santo Antônio do Descoberto · GO).
+Site full stack da **Confeitaria Gostinho de Amor** (Elane, Santo Antônio do Descoberto · GO).
 Projeto de portfólio da **Erika** (desenvolvedora front-end em formação), com uso real pela confeitaria.
 
 ## Como trabalhar comigo (muito importante)
@@ -66,6 +66,7 @@ Cores tiradas do logo:
 - Contraste mínimo 4.5:1 no texto.
 
 Textos fixos:
+- Nome da marca: **Confeitaria Gostinho de Amor**. No cabeçalho aparece "Gostinho de Amor" com o subtítulo "Confeitaria artesanal".
 - Slogan (topo da página inicial): **"Adoçando momentos, criando memórias"**
 - Subtítulo: "Confeitaria artesanal"
 - Frase de destaque na Nossa história: **"Você sempre estará nos momentos mais felizes da vida das pessoas."**
@@ -166,7 +167,7 @@ Testar:
 ## Dados da confeitaria
 
 - WhatsApp: (61) 99198-9431
-- Instagram: https://www.instagram.com/gostinho_de.amor_sad/
+- Instagram: @gostinhodeamor.confeitaria · https://www.instagram.com/gostinhodeamor.confeitaria/
 - E-mail: usar o e-mail atual da Elane por enquanto (a Erika vai informar)
 - Endereço e link do Google Maps: a Erika vai informar
 - Horário: comercial

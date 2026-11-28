@@ -15,13 +15,13 @@ import styles from "./inicio.module.css";
 const passos = [
   { titulo: "Monte o pedido", texto: "no cardápio" },
   { titulo: "Envie no WhatsApp", texto: "resumo pronto" },
-  { titulo: "Retire no local", texto: "com 1 dia de antecedência" },
+  { titulo: "Retire no local", texto: "no horário de funcionamento" },
 ];
 
 const contatos = [
   { icone: "whatsapp", rotulo: "WhatsApp", valor: contato.whatsapp, href: contato.linkWhatsapp },
   { icone: "instagram", rotulo: "Instagram", valor: contato.instagram, href: contato.linkInstagram },
-  { icone: "relogio", rotulo: "Atendimento", valor: contato.horario },
+  { icone: "relogio", rotulo: "Horário", valor: contato.horario },
 ];
 
 export default function Inicio() {
@@ -128,7 +128,12 @@ export default function Inicio() {
                     </span>
                     <span className={styles.textoContato}>
                       <span className="muted">{item.rotulo}</span>
-                      <strong>{item.valor}</strong>
+                      {/* O horário é uma lista: uma linha para cada dia */}
+                      {Array.isArray(item.valor) ? (
+                        item.valor.map((linha) => <strong key={linha}>{linha}</strong>)
+                      ) : (
+                        <strong>{item.valor}</strong>
+                      )}
                     </span>
                   </>
                 );

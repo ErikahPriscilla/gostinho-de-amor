@@ -81,7 +81,7 @@ Textos fixos:
    - Categorias num carrossel horizontal no celular e em grade no computador.
    - "Como encomendar" em 3 passos.
    - "Nossa história" com o início do texto, botão "Ler a história completa" (`<details>`) e a frase de destaque.
-   - "Onde estamos": mapa (Google Maps embutido), WhatsApp, Instagram, e-mail, horário.
+   - "Onde estamos": mapa (Google Maps embutido) com endereço em texto, WhatsApp, Instagram e horário. (E-mail fora até existir o e-mail novo.)
 2. **Cardápio**
    - Busca, filtros por categoria e lista de produtos.
    - Categoria sem produtos mostra "Novidades em breve".
@@ -121,7 +121,7 @@ Bolo personalizado · Naked cake · Bolo de casamento (sob consulta) · Bolos ca
 ## Regras de negócio
 
 - Entrada de 50% para confirmar a encomenda, combinada pelo WhatsApp. Não há pagamento no site.
-- Retirada com no mínimo 1 dia de antecedência, em horário comercial.
+- Retirada no local, dentro do horário de funcionamento. Prazo mínimo de antecedência: **a definir com a Erika** (não mostrar "1 dia de antecedência").
 - Não há entrega própria. A entrega será só pelo iFood, quando a loja estiver lá (link externo).
 - Bolos: preço por peso (1 kg, 1,5 kg, 2 kg...) ou por diâmetro (naked: 15, 20, 25 cm). Acima de 3 kg, sob consulta.
 - Recheio especial soma um valor por kg.
@@ -162,16 +162,19 @@ Testar:
 - `Pedido`: id, numero, nomeCliente, whatsappCliente, dataRetirada, total, entrada, status, criadoEm
 - `ItemPedido`: id, pedidoId, produtoId, descricao, quantidade, valor, detalhes (JSON com massa, recheio, sabores)
 - `Admin`: id, email, senhaHash
-- `Configuracao`: whatsapp, instagram, email, endereco, linkMaps, linkIfood, textoHistoria
+- `Configuracao`: whatsapp, instagram, email, endereco, linkMaps, linkIfood, textoHistoria, horario (editável pela Elane; valor inicial em "Dados da confeitaria")
 
 ## Dados da confeitaria
 
 - WhatsApp: (61) 99198-9431
 - Instagram: @gostinhodeamor.confeitaria · https://www.instagram.com/gostinhodeamor.confeitaria/
-- E-mail: usar o e-mail atual da Elane por enquanto (a Erika vai informar)
+- E-mail: **fora do site** até a confeitaria criar o e-mail novo
 - Endereço: Quadra 02 lote 10a, Mansões Bittencourt, Santo Antônio do Descoberto - GO, 72904-270
 - Google Maps: https://maps.app.goo.gl/UaQWs7k57Fhj8ZVt5 (o mapa embutido busca pelo endereço em texto, porque link curto não funciona em `<iframe>`)
-- Horário: comercial
+- Horário de funcionamento (valor inicial, editável no painel):
+  - Ter a sáb · 8h às 18h
+  - Dom · 8h às 12h30
+  - Seg · fechado
 
 ## Fotos
 

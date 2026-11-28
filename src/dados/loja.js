@@ -17,8 +17,9 @@ export const contato = {
   endereco: "Quadra 02 lote 10a, Mansões Bittencourt, Santo Antônio do Descoberto - GO, 72904-270",
   // Link do botão "Abrir no Google Maps"
   linkMaps: "https://maps.app.goo.gl/UaQWs7k57Fhj8ZVt5",
-  horario: "Horário comercial · retirada no local",
-  // TODO: e-mail da Elane (a Erika vai informar)
+  // Horário de funcionamento (valor inicial; no passo 3 vira editável no painel)
+  horario: ["Ter a sáb · 8h às 18h", "Dom · 8h às 12h30", "Seg · fechado"],
+  // E-mail: fica fora do site até a confeitaria criar o e-mail novo
 };
 
 export const categorias = [

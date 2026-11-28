@@ -26,7 +26,7 @@ export default function Card({
         <Foto src={foto} alt={alt} proporcao={proporcao} />
       ) : (
         <div className={styles.ilustracao} style={{ aspectRatio: proporcao }} role="img" aria-label="Ilustração de bolo">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 20h16" />
             <path d="M5 20v-7h14v7" />
             <path d="M7 13v-3h10v3" />

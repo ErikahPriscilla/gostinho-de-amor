@@ -1,0 +1,453 @@
+/*
+  Tela Início — celular primeiro.
+  Os estilos de cima valem para o celular; os blocos @media no fim
+  ajustam para tablet (768 px) e computador (1024 px).
+*/
+
+.pagina {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.secao {
+  padding: 22px 0;
+}
+
+.bege {
+  background: var(--bege);
+}
+
+.branca {
+  background: var(--branco);
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+/* Largura máxima centralizada (no computador o conteúdo não estica demais) */
+.conteudo {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.titulo {
+  font-size: 28px;
+}
+
+.fotoArredondada {
+  border-radius: 20px;
+}
+
+/* ---------- 1. Destaque ---------- */
+
+.destaque {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fotosDestaque {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fotoDescida {
+  margin-top: 24px; /* a segunda foto um pouco mais baixa, como no design */
+}
+
+.textoDestaque {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chamada {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--marrom);
+}
+
+.slogan {
+  font-size: 34px;
+}
+
+.botaoDestaque {
+  margin-top: 6px;
+}
+
+/* ---------- 2. Categorias ---------- */
+
+.tituloComLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.verTudo {
+  min-height: var(--toque);
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Celular: carrossel que rola para o lado com o dedo */
+.categorias {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 4px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory; /* para certinho em cada card */
+  scroll-padding: 0 16px;
+  scrollbar-width: none;
+}
+
+.categorias::-webkit-scrollbar {
+  display: none;
+}
+
+.categorias li {
+  flex: none;
+  width: 148px;
+  scroll-snap-align: start;
+}
+
+/* ---------- 3. Como encomendar ---------- */
+
+.como {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.como .titulo {
+  text-align: center;
+}
+
+.passos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.passo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.numero {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--rosa-claro);
+  color: var(--marrom);
+  font-weight: 700;
+}
+
+.passoTexto {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.passoTexto strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- 4. Nossa história ---------- */
+
+.historia {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fotoHistoria {
+  display: none; /* no celular, sem foto aqui: menos rolagem */
+}
+
+.textoHistoria {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detalhes summary {
+  min-height: var(--toque);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--marrom);
+  cursor: pointer;
+  list-style: none;
+}
+
+.detalhes summary::-webkit-details-marker {
+  display: none;
+}
+
+.detalhes summary::after {
+  content: "›";
+  margin-left: 8px;
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+
+.detalhes[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.detalhes p + p {
+  margin-top: 10px;
+}
+
+.citacao {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--rosa-claro);
+}
+
+.citacao p:first-child {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.citacao p:last-child {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* ---------- 5. Onde estamos ---------- */
+
+.contato {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.listaContato {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.itemContato {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+a.itemContato:hover {
+  color: var(--texto);
+  border-color: var(--rosa);
+}
+
+.iconeContato {
+  display: flex;
+  color: var(--marrom);
+}
+
+.textoContato {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.textoContato span {
+  font-size: 12px;
+}
+
+.textoContato strong {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mapa {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 18px;
+  background: repeating-linear-gradient(45deg, var(--bege) 0 14px, #e9decd 14px 28px);
+  color: var(--marrom);
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.abrirMapa {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* ================= Tablet (a partir de 768 px) ================= */
+@media (min-width: 768px) {
+  .secao {
+    padding: 36px 0;
+  }
+
+  .conteudo {
+    padding: 0 24px;
+  }
+
+  .titulo {
+    font-size: 36px;
+  }
+
+  /* Destaque: texto à esquerda, fotos à direita */
+  .destaque {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .fotosDestaque,
+  .textoDestaque {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .slogan {
+    font-size: 46px;
+  }
+
+  .botaoDestaque {
+    align-self: flex-start;
+  }
+
+  /* Categorias: deixam de ser carrossel e viram grade */
+  .categorias {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    overflow: visible;
+  }
+
+  .categorias li {
+    width: auto;
+  }
+
+  /* Como encomendar: título e passos na mesma linha */
+  .como {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .passos {
+    flex: 1;
+    gap: 24px;
+  }
+
+  .passo {
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+  }
+
+  .passoTexto {
+    font-size: 14px;
+  }
+
+  .passoTexto strong {
+    font-size: 15px;
+  }
+
+  /* Nossa história: foto ao lado do texto */
+  .historia {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .fotoHistoria {
+    display: block;
+    flex: 0 0 38%;
+  }
+
+  .textoHistoria {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Onde estamos: contatos à esquerda, mapa à direita */
+  .contato {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  .listaContato,
+  .mapa {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mapa {
+    min-height: 280px;
+  }
+}
+
+/* ================= Computador (a partir de 1024 px) ================= */
+@media (min-width: 1024px) {
+  .secao {
+    padding: 48px 0;
+  }
+
+  .titulo {
+    font-size: 40px;
+  }
+
+  .slogan {
+    font-size: 60px;
+  }
+
+  .textoDestaque p {
+    font-size: 17px;
+  }
+
+  /* 6 categorias numa linha só */
+  .categorias {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .citacao p:first-child {
+    font-size: 28px;
+  }
+}

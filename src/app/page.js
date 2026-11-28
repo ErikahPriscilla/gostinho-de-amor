@@ -1,112 +1,153 @@
-"use client";
+// Tela Início.
+// É um componente de servidor (sem "use client"): não tem nada que mude
+// com o toque, então o HTML já chega pronto e a página abre mais rápido.
 
-// Página TEMPORÁRIA: vitrine dos componentes base para conferir o visual.
-// No passo 4 ela vira a tela "Início".
-// "use client" porque os chips e o contador mudam com o toque (useState).
-
-import { useState } from "react";
-import Botao from "@/components/Botao/Botao";
-import Card from "@/components/Card/Card";
-import Chip from "@/components/Chip/Chip";
-import Campo from "@/components/Campo/Campo";
-import Contador from "@/components/Contador/Contador";
+import Link from "next/link";
 import Cabecalho from "@/components/Cabecalho/Cabecalho";
 import Rodape from "@/components/Rodape/Rodape";
-import styles from "./vitrine.module.css";
+import Botao from "@/components/Botao/Botao";
+import Card from "@/components/Card/Card";
+import Foto from "@/components/Foto/Foto";
+import Icone from "@/components/Icone/Icone";
+import { categorias, contato, historia } from "@/dados/loja";
+import styles from "./inicio.module.css";
 
-const massas = ["Baunilha", "Chocolate"];
+const passos = [
+  { titulo: "Monte o pedido", texto: "no cardápio" },
+  { titulo: "Envie no WhatsApp", texto: "resumo pronto" },
+  { titulo: "Retire no local", texto: "com 1 dia de antecedência" },
+];
 
-// "a partir de" fica numa linha pequena e o preço embaixo,
-// para o preço caber inteiro mesmo em telas de 360 px.
-function APartirDe({ valor }) {
-  return (
-    <span className={styles.aPartir}>
-      <span className="muted">a partir de</span>
-      <span className="preco">{valor}</span>
-    </span>
-  );
-}
+const contatos = [
+  { icone: "whatsapp", rotulo: "WhatsApp", valor: contato.whatsapp, href: contato.linkWhatsapp },
+  { icone: "instagram", rotulo: "Instagram", valor: contato.instagram, href: contato.linkInstagram },
+  { icone: "relogio", rotulo: "Atendimento", valor: contato.horario },
+];
 
-export default function Vitrine() {
-  const [massa, setMassa] = useState("Chocolate");
-  const [quantidade, setQuantidade] = useState(1);
-
+export default function Inicio() {
   return (
     <div className={styles.pagina}>
-      <Cabecalho itensNoPedido={quantidade} />
+      <Cabecalho />
 
-      <main className={styles.conteudo}>
-        <h1 className={`script ${styles.slogan}`}>Adoçando momentos, criando memórias</h1>
-        <p className="muted">Confeitaria artesanal</p>
-
-        <section className={styles.bloco}>
-          <h2 className={`script ${styles.titulo}`}>Botões</h2>
-          <Botao href="/" bloco grande>
-            Ver cardápio e fazer pedido
-          </Botao>
-          <Botao variante="secundario" bloco>
-            Copiar mensagem
-          </Botao>
-          <Botao variante="link">+ Adicionar mais itens</Botao>
+      <main>
+        {/* 1. Destaque: fotos, slogan e botão principal */}
+        <section className={styles.secao}>
+          <div className={`${styles.conteudo} ${styles.destaque}`}>
+            <div className={styles.fotosDestaque}>
+              <Foto src="/fotos/bolo-borboletas.jpg" alt="Bolo branco com borboletas lilás" className={styles.fotoArredondada} />
+              <Foto src="/fotos/naked-morango.jpg" alt="Naked cake com morangos e laço vermelho" className={`${styles.fotoArredondada} ${styles.fotoDescida}`} />
+            </div>
+            <div className={styles.textoDestaque}>
+              <span className={styles.chamada}>Confeitaria artesanal</span>
+              <h1 className={`script ${styles.slogan}`}>Adoçando momentos, criando memórias</h1>
+              <p className="muted">Bolos, docinhos e sobremesas feitos à mão, por encomenda.</p>
+              <Botao href="/cardapio" grande className={styles.botaoDestaque}>
+                Ver cardápio e fazer pedido
+              </Botao>
+            </div>
+          </div>
         </section>
 
-        <section className={styles.bloco}>
-          <h2 className={`script ${styles.titulo}`}>Chips</h2>
-          <div className={styles.chips}>
-            {massas.map((nome) => (
-              <Chip key={nome} ativo={massa === nome} onClick={() => setMassa(nome)}>
-                {nome}
-              </Chip>
+        {/* 2. Categorias: carrossel no celular, grade no computador */}
+        <section className={`${styles.secao} ${styles.bege}`} aria-labelledby="produtos">
+          <div className={styles.conteudo}>
+            <div className={styles.tituloComLink}>
+              <h2 id="produtos" className={`script ${styles.titulo}`}>
+                Nossos produtos
+              </h2>
+              <Link href="/cardapio" className={styles.verTudo}>
+                Ver tudo
+              </Link>
+            </div>
+          </div>
+          <ul className={styles.categorias}>
+            {categorias.map((categoria) => (
+              <li key={categoria.slug}>
+                <Card href="/cardapio" foto={categoria.foto} titulo={categoria.nome} descricao={categoria.resumo} />
+              </li>
             ))}
+          </ul>
+        </section>
+
+        {/* 3. Como encomendar */}
+        <section className={styles.secao} aria-labelledby="como">
+          <div className={`${styles.conteudo} ${styles.como}`}>
+            <h2 id="como" className={`script ${styles.titulo}`}>
+              Como encomendar
+            </h2>
+            <ol className={styles.passos}>
+              {passos.map((passo, i) => (
+                <li key={passo.titulo} className={styles.passo}>
+                  <span className={styles.numero}>{i + 1}</span>
+                  <span className={styles.passoTexto}>
+                    <strong>{passo.titulo}</strong>
+                    <span className="muted">{passo.texto}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <section className={styles.bloco}>
-          <h2 className={`script ${styles.titulo}`}>Cards</h2>
-          <div className={styles.grade}>
-            <Card
-              foto="/fotos/bolo-borboletas.jpg"
-              alt="Bolo branco com borboletas lilás"
-              titulo="Bolo personalizado"
-              descricao="Do seu tema e do seu jeito"
-              rodape={<APartirDe valor="R$ 60,00" />}
-            />
-            <Card
-              foto="/fotos/naked-morango.jpg"
-              alt="Naked cake com morangos"
-              titulo="Naked cake"
-              descricao="Camadas e frutas frescas"
-              rodape={<APartirDe valor="R$ 85,00" />}
-            />
-            <Card
-              foto="/fotos/bolo-lacos-velas.jpg"
-              alt="Bolo com laços e velas acesas"
-              titulo="Bolo de casamento com nome bem comprido para testar"
-              descricao="Orçamento sob consulta, combinado pelo WhatsApp com a Elane"
-              rodape={<span className="preco">Sob consulta</span>}
-            />
-            <Card titulo="Sobremesas" descricao="Novidades em breve" />
+        {/* 4. Nossa história */}
+        <section id="historia" className={`${styles.secao} ${styles.branca}`} aria-labelledby="hist">
+          <div className={`${styles.conteudo} ${styles.historia}`}>
+            <Foto src="/fotos/bolo-love.jpg" alt="Bolo com morangos e topper Love" className={`${styles.fotoArredondada} ${styles.fotoHistoria}`} />
+            <div className={styles.textoHistoria}>
+              <h2 id="hist" className={`script ${styles.titulo}`}>
+                Nossa história
+              </h2>
+              <p>{historia.inicio}</p>
+              {/* <details> abre e fecha sem JavaScript */}
+              <details className={styles.detalhes}>
+                <summary>Ler a história completa</summary>
+                {historia.resto.map((paragrafo) => (
+                  <p key={paragrafo.slice(0, 20)}>{paragrafo}</p>
+                ))}
+              </details>
+              <blockquote className={styles.citacao}>
+                <p className="script">“{historia.destaque}”</p>
+                <p className="muted">Elane · Gostinho de Amor</p>
+              </blockquote>
+            </div>
           </div>
         </section>
 
-        <section className={styles.bloco}>
-          <h2 className={`script ${styles.titulo}`}>Campos</h2>
-          <Campo id="nome" rotulo="Nome" placeholder="Seu nome" autoComplete="name" />
-          <Campo id="data" rotulo="Data de retirada" type="date" dica="A partir de amanhã, em horário comercial." />
-          <Campo id="obs" rotulo="Observações" multilinha placeholder="Ex.: tema, cores, nome no topper" />
-        </section>
-
-        <section className={styles.bloco}>
-          <h2 className={`script ${styles.titulo}`}>Contador</h2>
-          <div className={styles.linha}>
-            <Contador
-              nome="Bolo personalizado"
-              valor={quantidade}
-              podeDiminuir={quantidade > 0}
-              aoDiminuir={() => setQuantidade(quantidade - 1)}
-              aoAumentar={() => setQuantidade(quantidade + 1)}
-            />
-            <span className="preco">R$ {(quantidade * 113.5).toFixed(2).replace(".", ",")}</span>
+        {/* 5. Onde estamos */}
+        <section id="contato" className={styles.secao} aria-labelledby="cont">
+          <div className={`${styles.conteudo} ${styles.contato}`}>
+            <div className={styles.listaContato}>
+              <h2 id="cont" className={`script ${styles.titulo}`}>
+                Onde estamos
+              </h2>
+              {contatos.map((item) => {
+                const conteudo = (
+                  <>
+                    <span className={styles.iconeContato}>
+                      <Icone nome={item.icone} tamanho={20} />
+                    </span>
+                    <span className={styles.textoContato}>
+                      <span className="muted">{item.rotulo}</span>
+                      <strong>{item.valor}</strong>
+                    </span>
+                  </>
+                );
+                return item.href ? (
+                  <a key={item.rotulo} href={item.href} target="_blank" rel="noopener noreferrer" className={styles.itemContato}>
+                    {conteudo}
+                  </a>
+                ) : (
+                  <div key={item.rotulo} className={styles.itemContato}>
+                    {conteudo}
+                  </div>
+                );
+              })}
+            </div>
+            <a href={contato.linkMaps} target="_blank" rel="noopener noreferrer" className={styles.mapa}>
+              <Icone nome="local" tamanho={22} />
+              <span>{contato.cidade}</span>
+              <span className={styles.abrirMapa}>Abrir no Google Maps</span>
+            </a>
           </div>
         </section>
       </main>
